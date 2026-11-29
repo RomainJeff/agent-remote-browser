@@ -19,11 +19,11 @@
     "pretest": "npm run build:admin"
   },
   "dependencies": {
-    "@better-auth/api-key": "1.7.28",
-    "@better-auth/cimd": "1.7.28",
-    "@better-auth/oauth-provider": "1.7.28",
+    "@better-auth/api-key": "1.7.29",
+    "@better-auth/cimd": "1.7.29",
+    "@better-auth/oauth-provider": "1.7.29",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "better-auth": "1.7.28",
+    "better-auth": "1.7.29",
     "uqr": "0.1.3",
     "zod": "^4.6.7"
   },
