@@ -1,14 +1,14 @@
 # Gateway and runner image. Gateway (default): MCP server + admin UI, drives computers through the runner.
 # Runner (`node src/runner/server.ts`): the only holder of the Docker socket, talks to the Engine API (no docker CLI).
 # Admin UI bundle: built here with the dev toolchain (Vite, React), only dist/admin reaches the final image.
-FROM node:26-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9 AS ui
+FROM node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS ui
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
 COPY src/admin/ui ./src/admin/ui
 RUN npm run build:admin
 
-FROM node:26-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9
+FROM node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
 WORKDIR /app
 COPY package.json package-lock.json ./
 # --omit=optional: React is an optional peer of better-auth, installed for the UI build only. The tests below run in
