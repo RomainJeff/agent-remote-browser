@@ -13,7 +13,7 @@ set -eu
 P=${ARB_PREFIX:-arb}
 STAGE=${BACKUP_STAGE:-/var/tmp/$P-backup}
 # Throwaway image that tars each profile volume. Pinned by digest, like every image of the stack (Renovate updates it).
-COPY_IMAGE='alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc'
+COPY_IMAGE='alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e'
 umask 077
 rm -rf "$STAGE" && mkdir -p "$STAGE"
 trap 'rm -rf "$STAGE"' EXIT
