@@ -1,5 +1,5 @@
 # One image = one agent "computer": headless Chromium + agent-browser, nothing else.
-FROM node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
 
 # ponytail: Debian chromium (works on arm64 + amd64); Chrome for Testing has no linux-arm64 build.
 RUN apt-get update \
